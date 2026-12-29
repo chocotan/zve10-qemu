@@ -8,7 +8,7 @@ Download it separately and place it at `work/linux-kernel.tar.gz`:
 - SHA-256: `2a5f29bd10da6bad1636641820c7b32ab7d8977f76b7220a1594c4b18bf44428`
 - License: the original archive's `COPYING`, copied here without modification.
 
-`0001-zve10-qemu.patch` captures all 39 modified source files found by
+`0001-zve10-qemu.patch` captures all 38 modified source files found by
 comparing the existing working kernel against every regular file in that
 archive, plus the added `include/linux/compiler-gcc9.h` compatibility header.
 It contains no build outputs or generated files. The unused local GCC 16
@@ -17,8 +17,9 @@ The archive's `.config` is deliberately replaced with a separate output config.
 
 The patch preserves the existing assembler syntax fixes, bootloader ATAGS
 pointer, initramfs linker placement, MMCI registration, DDR alias handling,
-procfs workarounds and `put_user` register fix. The procfs and DDR changes are
-existing emulator workarounds, with limitations documented in the patch;
+ARM `memset` return-value fix (backport of upstream Linux commits 455bd4c430b0
+and 418df63adac5 for GCC >= 4.7.2), and `put_user` register fix. The DDR alias
+change is an emulator workaround, with limitations documented in the patch;
 this is not a kernel intended for installation on a physical camera.
 
 `zve10_defconfig` was generated with `make savedefconfig` from the identical
